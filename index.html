@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Counter</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f3f4f6;
+        color: #111827;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 26px;
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: 90px 1fr 110px;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .denomination {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 17px;
+        text-align: center;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #2563eb;
+    }
+
+    .amount {
+        text-align: right;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .total {
+        margin-top: 20px;
+        padding: 18px;
+        background: #111827;
+        color: white;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .total-label {
+        font-size: 15px;
+        opacity: 0.8;
+    }
+
+    #grandTotal {
+        font-size: 30px;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px;
+        border: none;
+        border-radius: 9px;
+        background: #dc2626;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    @media (max-width: 400px) {
+        .row {
+            grid-template-columns: 70px 1fr 90px;
+        }
+
+        .denomination {
+            font-size: 16px;
+        }
+
+        .amount {
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💰 Money Counter</h1>
+
+    <div class="row">
+        <div class="denomination">₹500</div>
+        <input type="number" min="0" data-value="500" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹200</div>
+        <input type="number" min="0" data-value="200" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹100</div>
+        <input type="number" min="0" data-value="100" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹50</div>
+        <input type="number" min="0" data-value="50" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹20</div>
+        <input type="number" min="0" data-value="20" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹10</div>
+        <input type="number" min="0" data-value="10" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹5</div>
+        <input type="number" min="0" data-value="5" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹2</div>
+        <input type="number" min="0" data-value="2" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="row">
+        <div class="denomination">₹1</div>
+        <input type="number" min="0" data-value="1" placeholder="Qty" oninput="calculate()">
+        <div class="amount">₹0</div>
+    </div>
+
+    <div class="total">
+        <div class="total-label">TOTAL AMOUNT</div>
+        <div id="grandTotal">₹0</div>
+    </div>
+
+    <button onclick="resetAll()">Reset</button>
+
+</div>
+
+<script>
+function calculate() {
+    let total = 0;
+
+    document.querySelectorAll(".row").forEach(row => {
+        const input = row.querySelector("input");
+        const amount = row.querySelector(".amount");
+
+        if (!input) return;
+
+        const value = Number(input.dataset.value);
+        const quantity = Number(input.value) || 0;
+        const subtotal = value * quantity;
+
+        amount.textContent = "₹" + subtotal.toLocaleString("en-IN");
+
+        total += subtotal;
+    });
+
+    document.getElementById("grandTotal").textContent =
+        "₹" + total.toLocaleString("en-IN");
+}
+
+function resetAll() {
+    document.querySelectorAll("input").forEach(input => {
+        input.value = "";
+    });
+
+    calculate();
+}
+</script>
+
+</body>
+</html>
